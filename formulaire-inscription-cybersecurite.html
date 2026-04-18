@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inscription – Cybersécurité Essentielle</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #0a0e1a;
+    --bg-card: #111827;
+    --bg-input: #1a2235;
+    --border: #2a3550;
+    --border-focus: #00d4aa;
+    --accent: #00d4aa;
+    --accent-dim: rgba(0, 212, 170, 0.15);
+    --accent-glow: rgba(0, 212, 170, 0.4);
+    --text: #e8edf5;
+    --text-muted: #8492a6;
+    --text-label: #b8c5d6;
+    --danger: #ff6b6b;
+    --warning: #ffd93d;
+    --success: #00d4aa;
+    --radius: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg-deep);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background grid */
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(0, 212, 170, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 212, 170, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridPulse 8s ease-in-out infinite;
+  }
+
+  @keyframes gridPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  /* Floating orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    animation: orbFloat 12s ease-in-out infinite;
+  }
+  .orb-1 {
+    width: 400px; height: 400px;
+    background: rgba(0, 212, 170, 0.08);
+    top: -100px; right: -100px;
+    animation-delay: 0s;
+  }
+  .orb-2 {
+    width: 300px; height: 300px;
+    background: rgba(59, 130, 246, 0.06);
+    bottom: -50px; left: -80px;
+    animation-delay: -4s;
+  }
+  .orb-3 {
+    width: 200px; height: 200px;
+    background: rgba(168, 85, 247, 0.05);
+    top: 50%; left: 60%;
+    animation-delay: -8s;
+  }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -20px) scale(1.05); }
+    66% { transform: translate(-20px, 15px) scale(0.95); }
+  }
+
+  .page-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+  }
+
+  /* Header */
+  .form-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .shield-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px; height: 72px;
+    background: linear-gradient(135deg, var(--accent), #3b82f6);
+    border-radius: 18px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 32px rgba(0, 212, 170, 0.3);
+    animation: shieldPulse 3s ease-in-out infinite;
+  }
+
+  @keyframes shieldPulse {
+    0%, 100% { box-shadow: 0 8px 32px rgba(0, 212, 170, 0.3); }
+    50% { box-shadow: 0 8px 48px rgba(0, 212, 170, 0.5); }
+  }
+
+  .shield-icon svg {
+    width: 36px; height: 36px;
+    fill: white;
+  }
+
+  .form-header h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .form-header h1 span {
+    background: linear-gradient(135deg, var(--accent), #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .form-header .subtitle {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  /* Info banner */
+  .info-banner {
+    display: flex;
+    gap: 16px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(0, 212, 170, 0.2);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 32px;
+    align-items: flex-start;
+  }
+
+  .info-banner svg {
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    fill: var(--accent);
+    margin-top: 2px;
+  }
+
+  .info-banner p {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* Form card */
+  .form-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px 32px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  .section-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  .form-group {
+    margin-bottom: 22px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-label);
+    margin-bottom: 7px;
+  }
+
+  label .required {
+    color: var(--danger);
+    margin-left: 2px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+    outline: none;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.6;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px var(--accent-dim);
+  }
+
+  select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238492a6' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+
+  select option {
+    background: var(--bg-card);
+    color: var(--text);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+
+  /* Checkbox group */
+  .checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .checkbox-item:hover {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .checkbox-item input[type="checkbox"] {
+    width: 18px; height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+  }
+
+  .checkbox-item span {
+    font-size: 0.88rem;
+    color: var(--text-label);
+  }
+
+  /* Radio group */
+  .radio-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .radio-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .radio-item:hover {
+    border-color: var(--accent);
+  }
+
+  .radio-item input[type="radio"] {
+    width: 16px; height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+  }
+
+  .radio-item span {
+    font-size: 0.88rem;
+    color: var(--text-label);
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+
+  /* Submit */
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--accent), #00b894);
+    color: #0a0e1a;
+    font-family: 'Sora', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.02em;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .submit-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(255,255,255,0.15), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+  }
+
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--accent-glow);
+  }
+
+  .submit-btn:hover::before {
+    transform: translateX(100%);
+  }
+
+  .submit-btn:active {
+    transform: translateY(0);
+  }
+
+  /* Privacy notice */
+  .privacy {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .privacy svg {
+    display: inline;
+    width: 12px; height: 12px;
+    fill: var(--text-muted);
+    vertical-align: -1px;
+    margin-right: 4px;
+  }
+
+  /* Success state */
+  .success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 14, 26, 0.92);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.4s ease;
+  }
+
+  .success-overlay.active {
+    display: flex;
+  }
+
+  .success-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 48px 40px;
+    text-align: center;
+    max-width: 460px;
+    width: 90%;
+    animation: slideUp 0.5s ease;
+  }
+
+  .success-check {
+    width: 72px; height: 72px;
+    background: var(--accent-dim);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    animation: checkPop 0.6s ease 0.2s both;
+  }
+
+  .success-check svg {
+    width: 36px; height: 36px;
+    fill: var(--accent);
+  }
+
+  .success-card h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .success-card p {
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .success-card .close-btn {
+    padding: 12px 32px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(0, 212, 170, 0.3);
+    color: var(--accent);
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .success-card .close-btn:hover {
+    background: rgba(0, 212, 170, 0.25);
+  }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes checkPop { from { transform: scale(0); } to { transform: scale(1); } }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .page-wrapper { padding: 24px 14px 40px; }
+    .form-card { padding: 24px 18px; }
+    .form-row { grid-template-columns: 1fr; }
+    .checkbox-grid { grid-template-columns: 1fr; }
+    .form-header h1 { font-size: 1.5rem; }
+    .radio-group { flex-direction: column; }
+  }
+
+  /* Validation */
+  input:invalid:not(:placeholder-shown) {
+    border-color: var(--danger);
+  }
+
+  .error-msg {
+    color: var(--danger);
+    font-size: 0.78rem;
+    margin-top: 4px;
+    display: none;
+  }
+
+  /* Loading state */
+  .submit-btn.loading {
+    pointer-events: none;
+    opacity: 0.8;
+  }
+
+  .submit-btn .spinner {
+    display: none;
+    width: 20px; height: 20px;
+    border: 3px solid rgba(10,14,26,0.3);
+    border-top-color: #0a0e1a;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+
+  .submit-btn.loading .spinner { display: inline-block; }
+  .submit-btn.loading .btn-text { display: none; }
+  .submit-btn.loading .btn-loading-text { display: inline; }
+  .submit-btn .btn-loading-text { display: none; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Error banner */
+  .error-banner {
+    display: none;
+    background: rgba(255, 107, 107, 0.12);
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    color: var(--danger);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .error-banner.active { display: flex; }
+
+  .error-banner svg {
+    flex-shrink: 0;
+    width: 18px; height: 18px;
+    fill: var(--danger);
+  }
+
+  /* Indicatif searchable dropdown */
+  .indicatif-wrapper {
+    position: relative;
+  }
+
+  .indicatif-input {
+    cursor: pointer;
+  }
+
+  .indicatif-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-focus);
+    border-radius: var(--radius);
+    z-index: 50;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+  }
+
+  .indicatif-dropdown.open {
+    display: block;
+  }
+
+  .indicatif-dropdown::-webkit-scrollbar {
+    width: 6px;
+  }
+  .indicatif-dropdown::-webkit-scrollbar-track {
+    background: var(--bg-input);
+  }
+  .indicatif-dropdown::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+  }
+
+  .indicatif-option {
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    color: var(--text-label);
+    cursor: pointer;
+    transition: background 0.15s ease;
+    border-bottom: 1px solid rgba(42, 53, 80, 0.4);
+  }
+
+  .indicatif-option:last-child {
+    border-bottom: none;
+  }
+
+  .indicatif-option:hover,
+  .indicatif-option.highlighted {
+    background: var(--accent-dim);
+    color: var(--text);
+  }
+
+  .indicatif-option .code-highlight {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .indicatif-no-result {
+    padding: 14px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="page-wrapper">
+  <!-- HEADER -->
+  <div class="form-header">
+    <div class="shield-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-1 16l-4-4 1.41-1.41L11 14.17l6.59-6.59L19 9l-8 8z"/></svg>
+    </div>
+    <h1>Formation <span>Cybersécurité Essentielle</span></h1>
+    <p class="subtitle">Inscrivez-vous pour maîtriser les fondamentaux de la cybersécurité et protéger efficacement vos systèmes et données.</p>
+  </div>
+
+  <!-- INFO BANNER -->
+  <div class="info-banner">
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+    <p>Après validation de votre inscription, le lien d'accès à la formation vous sera envoyé par <strong>e-mail</strong> et par <strong>WhatsApp</strong>. Assurez-vous de renseigner des coordonnées valides.</p>
+  </div>
+
+  <!-- FORM -->
+  <form class="form-card" id="registrationForm" novalidate>
+
+    <!-- Error banner -->
+    <div class="error-banner" id="errorBanner">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+      <span id="errorText">Une erreur est survenue. Veuillez réessayer.</span>
+    </div>
+
+    <!-- Identité -->
+    <div class="section-title">Identité</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="nom">Nom <span class="required">*</span></label>
+        <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+      </div>
+      <div class="form-group">
+        <label for="prenom">Prénom(s) <span class="required">*</span></label>
+        <input type="text" id="prenom" name="prenom" placeholder="Votre/vos prénom(s)" required>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Adresse e-mail <span class="required">*</span></label>
+      <input type="email" id="email" name="email" placeholder="exemple@domaine.com" required>
+      <div class="error-msg" id="emailError">Veuillez entrer une adresse e-mail valide.</div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="indicatifSearch">Indicatif pays <span class="required">*</span></label>
+        <div class="indicatif-wrapper" id="indicatifWrapper">
+          <input type="text" id="indicatifSearch" autocomplete="off" placeholder="🇨🇮 +225 (Côte d'Ivoire)" class="indicatif-input">
+          <input type="hidden" id="indicatif" name="indicatif" value="+225">
+          <div class="indicatif-dropdown" id="indicatifDropdown"></div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="whatsapp">Numéro WhatsApp <span class="required">*</span></label>
+        <input type="tel" id="whatsapp" name="whatsapp" placeholder="07 XX XX XX XX" required>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Profil -->
+    <div class="section-title">Profil professionnel</div>
+
+    <div class="form-group">
+      <label for="profession">Profession / Fonction actuelle <span class="required">*</span></label>
+      <input type="text" id="profession" name="profession" placeholder="Ex : Administrateur réseau, Étudiant IT, Développeur..." required>
+    </div>
+
+    <div class="form-group">
+      <label for="organisation">Entreprise / Organisation</label>
+      <input type="text" id="organisation" name="organisation" placeholder="Nom de votre structure (facultatif)">
+    </div>
+
+    <div class="form-group">
+      <label for="niveau">Niveau en cybersécurité <span class="required">*</span></label>
+      <div class="radio-group">
+        <label class="radio-item">
+          <input type="radio" name="niveau" value="debutant" required>
+          <span>Débutant</span>
+        </label>
+        <label class="radio-item">
+          <input type="radio" name="niveau" value="intermediaire">
+          <span>Intermédiaire</span>
+        </label>
+        <label class="radio-item">
+          <input type="radio" name="niveau" value="avance">
+          <span>Avancé</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Intérêts -->
+    <div class="section-title">Centres d'intérêt</div>
+
+    <div class="form-group">
+      <label>Quels modules vous intéressent le plus ?</label>
+      <div class="checkbox-grid">
+        <label class="checkbox-item">
+          <input type="checkbox" name="modules" value="fondamentaux">
+          <span>Fondamentaux (CIA, Menaces)</span>
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" name="modules" value="phishing">
+          <span>Phishing & Ingénierie sociale</span>
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" name="modules" value="reseaux">
+          <span>Sécurité des réseaux</span>
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" name="modules" value="pentesting">
+          <span>Pentesting & Ethical Hacking</span>
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" name="modules" value="forensics">
+          <span>Forensics & Investigation</span>
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" name="modules" value="cloud">
+          <span>Cloud & DevSecOps</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="disponibilite">Disponibilité préférée <span class="required">*</span></label>
+      <select id="disponibilite" name="disponibilite" required>
+        <option value="" disabled selected>Choisir un créneau</option>
+        <option value="semaine-jour">En semaine – Journée (9h-17h)</option>
+        <option value="semaine-soir">En semaine – Soirée (18h-21h)</option>
+        <option value="weekend">Week-end (Samedi)</option>
+        <option value="flexible">Flexible / Peu importe</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="objectif">Quel est votre objectif principal ? (facultatif)</label>
+      <textarea id="objectif" name="objectif" placeholder="Ex : Renforcer la sécurité de mon entreprise, préparer une certification CEH, reconversion professionnelle..."></textarea>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Comment avez-vous entendu parler -->
+    <div class="form-group">
+      <label for="source">Comment avez-vous découvert cette formation ? <span class="required">*</span></label>
+      <select id="source" name="source" required>
+        <option value="" disabled selected>Sélectionner</option>
+        <option value="facebook">Facebook</option>
+        <option value="linkedin">LinkedIn</option>
+        <option value="tiktok">TikTok</option>
+        <option value="youtube">YouTube</option>
+        <option value="whatsapp">Groupe WhatsApp</option>
+        <option value="ami">Recommandation d'un ami</option>
+        <option value="recherche">Recherche Google</option>
+        <option value="autre">Autre</option>
+      </select>
+    </div>
+
+    <!-- Consent -->
+    <div class="form-group" style="margin-top: 8px;">
+      <label class="checkbox-item" style="background: transparent; border: none; padding: 0;">
+        <input type="checkbox" id="consent" name="consent" required>
+        <span style="font-size: 0.82rem; color: var(--text-muted);">J'accepte de recevoir le lien de formation et les informations associées par e-mail et WhatsApp. <span class="required">*</span></span>
+      </label>
+    </div>
+
+    <button type="submit" class="submit-btn" id="submitBtn">
+      <span class="spinner"></span>
+      <span class="btn-text">✦ &nbsp;Valider mon inscription</span>
+      <span class="btn-loading-text">Envoi en cours...</span>
+    </button>
+
+    <p class="privacy">
+      <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+      Vos données sont protégées et utilisées uniquement dans le cadre de cette formation.
+    </p>
+  </form>
+</div>
+
+<!-- Success overlay -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-card">
+    <div class="success-check">
+      <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+    </div>
+    <h2>Inscription confirmée !</h2>
+    <p>Merci pour votre inscription à la formation <strong>Cybersécurité Essentielle</strong>. Le lien d'accès vous sera envoyé très prochainement par e-mail et WhatsApp.</p>
+    <button class="close-btn" onclick="closeSuccess()">Fermer</button>
+  </div>
+</div>
+
+<script>
+  // ============================================================
+  // 🌍 INDICATIFS TÉLÉPHONIQUES — TOUS LES PAYS DU MONDE
+  // ============================================================
+  const COUNTRIES = [
+    // ── Afrique de l'Ouest (prioritaires) ──
+    {f:"🇨🇮",c:"+225",n:"Côte d'Ivoire"},{f:"🇸🇳",c:"+221",n:"Sénégal"},{f:"🇲🇱",c:"+223",n:"Mali"},
+    {f:"🇧🇫",c:"+226",n:"Burkina Faso"},{f:"🇹🇬",c:"+228",n:"Togo"},{f:"🇧🇯",c:"+229",n:"Bénin"},
+    {f:"🇬🇳",c:"+224",n:"Guinée"},{f:"🇳🇪",c:"+227",n:"Niger"},{f:"🇬🇭",c:"+233",n:"Ghana"},
+    {f:"🇳🇬",c:"+234",n:"Nigeria"},{f:"🇸🇱",c:"+232",n:"Sierra Leone"},{f:"🇱🇷",c:"+231",n:"Liberia"},
+    {f:"🇬🇲",c:"+220",n:"Gambie"},{f:"🇬🇼",c:"+245",n:"Guinée-Bissau"},{f:"🇨🇻",c:"+238",n:"Cap-Vert"},
+    {f:"🇲🇷",c:"+222",n:"Mauritanie"},
+    // ── Afrique Centrale ──
+    {f:"🇨🇲",c:"+237",n:"Cameroun"},{f:"🇬🇦",c:"+241",n:"Gabon"},{f:"🇨🇩",c:"+243",n:"RD Congo"},
+    {f:"🇨🇬",c:"+242",n:"Congo-Brazzaville"},{f:"🇹🇩",c:"+235",n:"Tchad"},{f:"🇨🇫",c:"+236",n:"Centrafrique"},
+    {f:"🇬🇶",c:"+240",n:"Guinée Équatoriale"},{f:"🇸🇹",c:"+239",n:"São Tomé-et-Príncipe"},
+    // ── Afrique de l'Est ──
+    {f:"🇰🇪",c:"+254",n:"Kenya"},{f:"🇹🇿",c:"+255",n:"Tanzanie"},{f:"🇺🇬",c:"+256",n:"Ouganda"},
+    {f:"🇷🇼",c:"+250",n:"Rwanda"},{f:"🇧🇮",c:"+257",n:"Burundi"},{f:"🇪🇹",c:"+251",n:"Éthiopie"},
+    {f:"🇩🇯",c:"+253",n:"Djibouti"},{f:"🇸🇴",c:"+252",n:"Somalie"},{f:"🇪🇷",c:"+291",n:"Érythrée"},
+    {f:"🇸🇸",c:"+211",n:"Soudan du Sud"},
+    // ── Afrique Australe ──
+    {f:"🇿🇦",c:"+27",n:"Afrique du Sud"},{f:"🇲🇬",c:"+261",n:"Madagascar"},{f:"🇲🇺",c:"+230",n:"Maurice"},
+    {f:"🇲🇿",c:"+258",n:"Mozambique"},{f:"🇿🇼",c:"+263",n:"Zimbabwe"},{f:"🇿🇲",c:"+260",n:"Zambie"},
+    {f:"🇲🇼",c:"+265",n:"Malawi"},{f:"🇧🇼",c:"+267",n:"Botswana"},{f:"🇳🇦",c:"+264",n:"Namibie"},
+    {f:"🇦🇴",c:"+244",n:"Angola"},{f:"🇸🇿",c:"+268",n:"Eswatini"},{f:"🇱🇸",c:"+266",n:"Lesotho"},
+    {f:"🇰🇲",c:"+269",n:"Comores"},{f:"🇸🇨",c:"+248",n:"Seychelles"},{f:"🇷🇪",c:"+262",n:"La Réunion"},
+    {f:"🇾🇹",c:"+262",n:"Mayotte"},
+    // ── Afrique du Nord ──
+    {f:"🇲🇦",c:"+212",n:"Maroc"},{f:"🇩🇿",c:"+213",n:"Algérie"},{f:"🇹🇳",c:"+216",n:"Tunisie"},
+    {f:"🇱🇾",c:"+218",n:"Libye"},{f:"🇪🇬",c:"+20",n:"Égypte"},{f:"🇸🇩",c:"+249",n:"Soudan"},
+    // ── Europe ──
+    {f:"🇫🇷",c:"+33",n:"France"},{f:"🇧🇪",c:"+32",n:"Belgique"},{f:"🇨🇭",c:"+41",n:"Suisse"},
+    {f:"🇱🇺",c:"+352",n:"Luxembourg"},{f:"🇲🇨",c:"+377",n:"Monaco"},{f:"🇩🇪",c:"+49",n:"Allemagne"},
+    {f:"🇬🇧",c:"+44",n:"Royaume-Uni"},{f:"🇪🇸",c:"+34",n:"Espagne"},{f:"🇮🇹",c:"+39",n:"Italie"},
+    {f:"🇵🇹",c:"+351",n:"Portugal"},{f:"🇳🇱",c:"+31",n:"Pays-Bas"},{f:"🇦🇹",c:"+43",n:"Autriche"},
+    {f:"🇮🇪",c:"+353",n:"Irlande"},{f:"🇸🇪",c:"+46",n:"Suède"},{f:"🇳🇴",c:"+47",n:"Norvège"},
+    {f:"🇩🇰",c:"+45",n:"Danemark"},{f:"🇫🇮",c:"+358",n:"Finlande"},{f:"🇵🇱",c:"+48",n:"Pologne"},
+    {f:"🇨🇿",c:"+420",n:"Tchéquie"},{f:"🇷🇴",c:"+40",n:"Roumanie"},{f:"🇬🇷",c:"+30",n:"Grèce"},
+    {f:"🇭🇺",c:"+36",n:"Hongrie"},{f:"🇭🇷",c:"+385",n:"Croatie"},{f:"🇧🇬",c:"+359",n:"Bulgarie"},
+    {f:"🇷🇸",c:"+381",n:"Serbie"},{f:"🇸🇰",c:"+421",n:"Slovaquie"},{f:"🇸🇮",c:"+386",n:"Slovénie"},
+    {f:"🇱🇹",c:"+370",n:"Lituanie"},{f:"🇱🇻",c:"+371",n:"Lettonie"},{f:"🇪🇪",c:"+372",n:"Estonie"},
+    {f:"🇺🇦",c:"+380",n:"Ukraine"},{f:"🇧🇾",c:"+375",n:"Biélorussie"},{f:"🇲🇩",c:"+373",n:"Moldavie"},
+    {f:"🇦🇱",c:"+355",n:"Albanie"},{f:"🇲🇰",c:"+389",n:"Macédoine du Nord"},{f:"🇲🇪",c:"+382",n:"Monténégro"},
+    {f:"🇧🇦",c:"+387",n:"Bosnie-Herzégovine"},{f:"🇽🇰",c:"+383",n:"Kosovo"},{f:"🇮🇸",c:"+354",n:"Islande"},
+    {f:"🇲🇹",c:"+356",n:"Malte"},{f:"🇨🇾",c:"+357",n:"Chypre"},{f:"🇬🇪",c:"+995",n:"Géorgie"},
+    {f:"🇦🇲",c:"+374",n:"Arménie"},{f:"🇦🇿",c:"+994",n:"Azerbaïdjan"},
+    // ── Amérique du Nord ──
+    {f:"🇺🇸",c:"+1",n:"États-Unis"},{f:"🇨🇦",c:"+1",n:"Canada"},{f:"🇲🇽",c:"+52",n:"Mexique"},
+    // ── Caraïbes & Amérique Centrale ──
+    {f:"🇭🇹",c:"+509",n:"Haïti"},{f:"🇩🇴",c:"+1-809",n:"République Dominicaine"},
+    {f:"🇨🇺",c:"+53",n:"Cuba"},{f:"🇯🇲",c:"+1-876",n:"Jamaïque"},{f:"🇹🇹",c:"+1-868",n:"Trinité-et-Tobago"},
+    {f:"🇬🇹",c:"+502",n:"Guatemala"},{f:"🇭🇳",c:"+504",n:"Honduras"},{f:"🇸🇻",c:"+503",n:"Salvador"},
+    {f:"🇳🇮",c:"+505",n:"Nicaragua"},{f:"🇨🇷",c:"+506",n:"Costa Rica"},{f:"🇵🇦",c:"+507",n:"Panama"},
+    {f:"🇧🇿",c:"+501",n:"Belize"},{f:"🇬🇵",c:"+590",n:"Guadeloupe"},{f:"🇲🇶",c:"+596",n:"Martinique"},
+    {f:"🇬🇫",c:"+594",n:"Guyane française"},
+    // ── Amérique du Sud ──
+    {f:"🇧🇷",c:"+55",n:"Brésil"},{f:"🇦🇷",c:"+54",n:"Argentine"},{f:"🇨🇴",c:"+57",n:"Colombie"},
+    {f:"🇨🇱",c:"+56",n:"Chili"},{f:"🇵🇪",c:"+51",n:"Pérou"},{f:"🇻🇪",c:"+58",n:"Venezuela"},
+    {f:"🇪🇨",c:"+593",n:"Équateur"},{f:"🇧🇴",c:"+591",n:"Bolivie"},{f:"🇵🇾",c:"+595",n:"Paraguay"},
+    {f:"🇺🇾",c:"+598",n:"Uruguay"},{f:"🇬🇾",c:"+592",n:"Guyana"},{f:"🇸🇷",c:"+597",n:"Suriname"},
+    // ── Moyen-Orient ──
+    {f:"🇹🇷",c:"+90",n:"Turquie"},{f:"🇸🇦",c:"+966",n:"Arabie Saoudite"},{f:"🇦🇪",c:"+971",n:"Émirats Arabes Unis"},
+    {f:"🇶🇦",c:"+974",n:"Qatar"},{f:"🇰🇼",c:"+965",n:"Koweït"},{f:"🇧🇭",c:"+973",n:"Bahreïn"},
+    {f:"🇴🇲",c:"+968",n:"Oman"},{f:"🇾🇪",c:"+967",n:"Yémen"},{f:"🇮🇶",c:"+964",n:"Irak"},
+    {f:"🇮🇷",c:"+98",n:"Iran"},{f:"🇯🇴",c:"+962",n:"Jordanie"},{f:"🇱🇧",c:"+961",n:"Liban"},
+    {f:"🇸🇾",c:"+963",n:"Syrie"},{f:"🇵🇸",c:"+970",n:"Palestine"},{f:"🇮🇱",c:"+972",n:"Israël"},
+    // ── Asie du Sud ──
+    {f:"🇮🇳",c:"+91",n:"Inde"},{f:"🇵🇰",c:"+92",n:"Pakistan"},{f:"🇧🇩",c:"+880",n:"Bangladesh"},
+    {f:"🇱🇰",c:"+94",n:"Sri Lanka"},{f:"🇳🇵",c:"+977",n:"Népal"},{f:"🇲🇻",c:"+960",n:"Maldives"},
+    {f:"🇦🇫",c:"+93",n:"Afghanistan"},{f:"🇧🇹",c:"+975",n:"Bhoutan"},
+    // ── Asie du Sud-Est ──
+    {f:"🇮🇩",c:"+62",n:"Indonésie"},{f:"🇲🇾",c:"+60",n:"Malaisie"},{f:"🇹🇭",c:"+66",n:"Thaïlande"},
+    {f:"🇻🇳",c:"+84",n:"Vietnam"},{f:"🇵🇭",c:"+63",n:"Philippines"},{f:"🇸🇬",c:"+65",n:"Singapour"},
+    {f:"🇲🇲",c:"+95",n:"Myanmar"},{f:"🇰🇭",c:"+855",n:"Cambodge"},{f:"🇱🇦",c:"+856",n:"Laos"},
+    {f:"🇧🇳",c:"+673",n:"Brunei"},{f:"🇹🇱",c:"+670",n:"Timor oriental"},
+    // ── Asie de l'Est ──
+    {f:"🇨🇳",c:"+86",n:"Chine"},{f:"🇯🇵",c:"+81",n:"Japon"},{f:"🇰🇷",c:"+82",n:"Corée du Sud"},
+    {f:"🇭🇰",c:"+852",n:"Hong Kong"},{f:"🇹🇼",c:"+886",n:"Taïwan"},{f:"🇲🇴",c:"+853",n:"Macao"},
+    {f:"🇲🇳",c:"+976",n:"Mongolie"},
+    // ── Asie Centrale ──
+    {f:"🇰🇿",c:"+7",n:"Kazakhstan"},{f:"🇺🇿",c:"+998",n:"Ouzbékistan"},{f:"🇹🇲",c:"+993",n:"Turkménistan"},
+    {f:"🇰🇬",c:"+996",n:"Kirghizistan"},{f:"🇹🇯",c:"+992",n:"Tadjikistan"},
+    // ── Russie ──
+    {f:"🇷🇺",c:"+7",n:"Russie"},
+    // ── Océanie ──
+    {f:"🇦🇺",c:"+61",n:"Australie"},{f:"🇳🇿",c:"+64",n:"Nouvelle-Zélande"},{f:"🇫🇯",c:"+679",n:"Fidji"},
+    {f:"🇵🇬",c:"+675",n:"Papouasie-Nouvelle-Guinée"},{f:"🇳🇨",c:"+687",n:"Nouvelle-Calédonie"},
+    {f:"🇵🇫",c:"+689",n:"Polynésie française"},{f:"🇼🇸",c:"+685",n:"Samoa"},{f:"🇹🇴",c:"+676",n:"Tonga"},
+    {f:"🇻🇺",c:"+678",n:"Vanuatu"}
+  ];
+
+  // ── Searchable dropdown logic ──
+  const indicatifSearch = document.getElementById('indicatifSearch');
+  const indicatifHidden = document.getElementById('indicatif');
+  const indicatifDropdown = document.getElementById('indicatifDropdown');
+  const indicatifWrapper = document.getElementById('indicatifWrapper');
+  let highlightIndex = -1;
+
+  function renderOptions(filter = '') {
+    const q = filter.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const filtered = COUNTRIES.filter(c => {
+      const haystack = `${c.f} ${c.c} ${c.n}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      return haystack.includes(q);
+    });
+
+    if (filtered.length === 0) {
+      indicatifDropdown.innerHTML = '<div class="indicatif-no-result">Aucun pays trouvé</div>';
+    } else {
+      indicatifDropdown.innerHTML = filtered.map((c, i) =>
+        `<div class="indicatif-option" data-code="${c.c}" data-label="${c.f} ${c.c} (${c.n})" data-index="${i}">${c.f} <span class="code-highlight">${c.c}</span> ${c.n}</div>`
+      ).join('');
+    }
+    highlightIndex = -1;
+  }
+
+  function openDropdown() {
+    renderOptions(indicatifSearch.value);
+    indicatifDropdown.classList.add('open');
+  }
+
+  function closeDropdown() {
+    setTimeout(() => indicatifDropdown.classList.remove('open'), 150);
+  }
+
+  function selectOption(code, label) {
+    indicatifHidden.value = code;
+    indicatifSearch.value = label;
+    indicatifDropdown.classList.remove('open');
+  }
+
+  indicatifSearch.addEventListener('focus', () => {
+    indicatifSearch.select();
+    openDropdown();
+  });
+
+  indicatifSearch.addEventListener('input', () => {
+    renderOptions(indicatifSearch.value);
+    if (!indicatifDropdown.classList.contains('open')) indicatifDropdown.classList.add('open');
+  });
+
+  indicatifSearch.addEventListener('blur', closeDropdown);
+
+  indicatifSearch.addEventListener('keydown', (e) => {
+    const options = indicatifDropdown.querySelectorAll('.indicatif-option');
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      highlightIndex = Math.min(highlightIndex + 1, options.length - 1);
+      options.forEach((o, i) => o.classList.toggle('highlighted', i === highlightIndex));
+      if (options[highlightIndex]) options[highlightIndex].scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      highlightIndex = Math.max(highlightIndex - 1, 0);
+      options.forEach((o, i) => o.classList.toggle('highlighted', i === highlightIndex));
+      if (options[highlightIndex]) options[highlightIndex].scrollIntoView({ block: 'nearest' });
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (highlightIndex >= 0 && options[highlightIndex]) {
+        const opt = options[highlightIndex];
+        selectOption(opt.dataset.code, opt.dataset.label);
+      }
+    } else if (e.key === 'Escape') {
+      indicatifDropdown.classList.remove('open');
+    }
+  });
+
+  indicatifDropdown.addEventListener('mousedown', (e) => {
+    const opt = e.target.closest('.indicatif-option');
+    if (opt) {
+      e.preventDefault();
+      selectOption(opt.dataset.code, opt.dataset.label);
+    }
+  });
+
+  // ============================================================
+  // 🔧 CONFIGURATION FORMSPREE
+  // ============================================================
+  // 1. Va sur https://formspree.io et crée un compte gratuit
+  // 2. Clique "New Form", donne-lui un nom (ex: Cybersécurité Essentielle)
+  // 3. Copie l'endpoint (ex: https://formspree.io/f/xPWqAbCd)
+  // 4. Remplace l'URL ci-dessous par ton endpoint :
+  // ============================================================
+
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xwvabeyp';
+  //                                          ^^^^^^^^^^^
+  //               👆 REMPLACE "TON_ID_ICI" PAR TON VRAI ID FORMSPREE
+
+  // ============================================================
+
+  const form = document.getElementById('registrationForm');
+  const overlay = document.getElementById('successOverlay');
+  const submitBtn = document.getElementById('submitBtn');
+  const errorBanner = document.getElementById('errorBanner');
+  const errorText = document.getElementById('errorText');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    errorBanner.classList.remove('active');
+
+    // ── Validation ──
+    const required = form.querySelectorAll('[required]');
+    let valid = true;
+
+    required.forEach(field => {
+      if (field.type === 'radio') {
+        const group = form.querySelectorAll(`[name="${field.name}"]`);
+        const checked = Array.from(group).some(r => r.checked);
+        if (!checked) {
+          valid = false;
+          group.forEach(r => r.closest('.radio-item').style.borderColor = 'var(--danger)');
+        }
+      } else if (field.type === 'checkbox') {
+        if (!field.checked) {
+          valid = false;
+          field.closest('.checkbox-item').style.borderColor = 'var(--danger)';
+        }
+      } else if (!field.value.trim()) {
+        valid = false;
+        field.style.borderColor = 'var(--danger)';
+      }
+    });
+
+    const emailField = document.getElementById('email');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(emailField.value)) {
+      valid = false;
+      document.getElementById('emailError').style.display = 'block';
+      emailField.style.borderColor = 'var(--danger)';
+    } else {
+      document.getElementById('emailError').style.display = 'none';
+    }
+
+    if (!valid) {
+      const firstInvalid = form.querySelector('[style*="danger"]') || form.querySelector(':invalid');
+      if (firstInvalid) firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // ── Préparer les données ──
+    const formData = new FormData(form);
+
+    // Formater les modules cochés en une seule chaîne lisible
+    const modules = [];
+    form.querySelectorAll('input[name="modules"]:checked').forEach(cb => {
+      modules.push(cb.closest('.checkbox-item').querySelector('span').textContent.trim());
+    });
+    formData.delete('modules');
+    formData.append('Modules intéressés', modules.join(', ') || 'Aucun sélectionné');
+
+    // Formater le numéro WhatsApp complet
+    const indicatif = document.getElementById('indicatif').value;
+    const whatsapp = document.getElementById('whatsapp').value;
+    formData.delete('indicatif');
+    formData.set('whatsapp', `${indicatif} ${whatsapp}`);
+
+    // Ajouter un sujet pour l'e-mail reçu
+    formData.append('_subject', '🛡️ Nouvelle inscription – Cybersécurité Essentielle');
+
+    // Supprimer le consentement (pas utile dans l'e-mail)
+    formData.delete('consent');
+
+    // ── Loading state ──
+    submitBtn.classList.add('loading');
+
+    // ── Envoi via Formspree ──
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        // Succès
+        submitBtn.classList.remove('loading');
+        overlay.classList.add('active');
+      } else {
+        const data = await response.json();
+        throw new Error(data.errors ? data.errors.map(e => e.message).join(', ') : 'Erreur serveur');
+      }
+    } catch (error) {
+      submitBtn.classList.remove('loading');
+      console.error('Erreur Formspree:', error);
+
+      if (FORMSPREE_ENDPOINT.includes('TON_ID_ICI')) {
+        errorText.textContent = '⚠️ L\'endpoint Formspree n\'est pas configuré. Remplace "TON_ID_ICI" dans le code source par ton vrai ID Formspree.';
+      } else {
+        errorText.textContent = 'Échec de l\'envoi. Vérifiez votre connexion internet et réessayez.';
+      }
+      errorBanner.classList.add('active');
+      errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+
+  // Remove error styling on input
+  form.querySelectorAll('input, select, textarea').forEach(field => {
+    field.addEventListener('input', () => {
+      field.style.borderColor = '';
+      if (field.type === 'radio') {
+        field.closest('.radio-item').style.borderColor = '';
+      }
+    });
+  });
+
+  function closeSuccess() {
+    overlay.classList.remove('active');
+    form.reset();
+    indicatifSearch.value = '🇨🇮 +225 (Côte d\'Ivoire)';
+    indicatifHidden.value = '+225';
+  }
+</script>
+</body>
+</html>
